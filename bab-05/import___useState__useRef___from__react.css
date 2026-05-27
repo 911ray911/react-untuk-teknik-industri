@@ -1,0 +1,106 @@
+import { useState, useRef } from 'react';
+
+function Audit5S({ onSubmitAudit }) {
+  const [nilai, setNilai] = useState({});
+  const [foto, setFoto] = useState([]);
+  const [area, setArea] = useState('');
+  const fileRef = useRef(null);
+
+  const totalSkor = Object.values(nilai)
+    .reduce((s,v)=>s+v,0);
+  const persentase = Math.round(
+    (totalSkor/39)*100);
+
+  const handleFoto = (e) => {
+    const files = Array.from(e.target.files);
+    const urls = files.map(f =>
+      URL.createObjectURL(f));
+    setFoto(prev => [...prev, ...urls]);
+  };
+
+  const hapusFoto = (idx) => {
+    URL.revokeObjectURL(foto[idx]);
+    setFoto(prev => prev.filter(
+      (_,i) => i !== idx));
+  };
+
+  const handleSubmit = () => {
+    const audit = {
+      area,
+      tanggal: new Date().toISOString(),
+      nilai, totalSkor, persentase,
+      foto,
+    };
+    onSubmitAudit(audit);
+  };
+
+  return (
+    <div className="audit-5s">
+      <h2>Audit 5S Digital</h2>
+      <div className="audit-header">
+        <label>Area Kerja
+          <input value={area}
+            onChange={e=>setArea(e.target.value)}
+            placeholder="contoh: Sel Produksi A"/>
+        </label>
+        <div className="skor-5s">
+          Skor: {totalSkor}/39 ({persentase}%)
+        </div>
+      </div>
+
+      {Object.entries(KRITERIA_5S).map(
+        ([kunci, items]) => (
+        <div key={kunci} className="kategori-5s">
+          <h3>{kunci.toUpperCase()}</h3>
+          {items.map(item => (
+            <div key={item.id}
+              className="item-audit">
+              <span className="teks-audit">
+                {item.teks}</span>
+              <div className="skala-nilai">
+                {[0,1,2,3].map(n => (
+                  <label key={n}>
+                    <input type="radio"
+                      name={item.id}
+                      value={n}
+                      checked={nilai[item.id]===n}
+                      onChange={()=>
+                        setNilai(prev=>({
+                          ...prev,[item.id]:n}))}
+                    /> {n}
+                  </label>))}
+              </div>
+            </div>))}
+        </div>))}
+
+      <div className="audit-foto">
+        <h3>Dokumentasi Foto</h3>
+        <div className="grid-foto">
+          {foto.map((url, idx) => (
+            <div key={idx}
+              className="item-foto">
+              <img src={url}
+                alt={`Foto ${idx+1}`} />
+              <button onClick={()=>
+                hapusFoto(idx)}>Hapus</button>
+            </div>))}
+          <button className="btn-tambah-foto"
+            onClick={()=>
+              fileRef.current?.click()}>
+            + Tambah Foto
+          </button>
+        </div>
+        <input type="file"
+          ref={fileRef}
+          accept="image/*"
+          multiple
+          onChange={handleFoto}
+          style={{display:'none'}} />
+      </div>
+
+      <button onClick={handleSubmit}
+        className="btn-submit-audit">
+        Simpan Hasil Audit
+      </button>
+    </div>);
+}

@@ -1,0 +1,44 @@
+/* Base: Mobile first (1 kolom) */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 12px;
+}
+
+.ringkasan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tren-oee, .throughput, .defect {
+  grid-column: 1;
+}
+
+/* Tablet: 2 kolom */
+@media (min-width: 768px) {
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px;
+  }
+
+  .ringkasan {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .defect { grid-column: 1 / -1; }
+}
+
+/* Desktop: 4 kolom */
+@media (min-width: 1024px) {
+  .dashboard {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .tren-oee { grid-column: 1 / 3; }
+  .throughput { grid-column: 3 / 5; }
+}
