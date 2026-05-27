@@ -1,0 +1,3 @@
+import { useDraggable } from '@dnd-kit/core';
+const warna={tinggi:'#ef4444',sedang:'#f59e0b',rendah:'#22c55e'};
+export default function KartuKanban({kartu}){const{attributes,listeners,setNodeRef,transform,isDragging}=useDraggable({id:kartu.id});const style=transform?{transform:`translate(${transform.x}px,${transform.y}px)`,opacity:isDragging?.5:1}:undefined;return(<div ref={setNodeRef} style={style} {...listeners} {...attributes} className="kartu-kanban"><div className="strip-prioritas" style={{backgroundColor:warna[kartu.prioritas]}}/><p>{kartu.judul}</p><span className="label-prioritas">{kartu.prioritas}</span></div>);}

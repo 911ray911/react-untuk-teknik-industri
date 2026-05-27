@@ -1,0 +1,85 @@
+# ============================================================================
+# .github/workflows/backup.yml
+# GitHub Actions — Scheduled Supabase Database Backup
+# Bab 07: Deployment — React untuk Teknik Industri
+# ============================================================================
+#
+# Trigger: Setiap hari Senin jam 02:00 UTC + manual trigger
+# Action ini akan:
+#   1. Menjalankan pg_dump via Supabase CLI atau REST API
+#   2. Menyimpan backup sebagai artifact GitHub (retensi 90 hari)
+#   3. (Optional) Upload backup ke cloud storage
+#
+# Setup:
+#   - Tambahkan secret di GitHub repo:
+#     - SUPABASE_DB_URL    (connection string database Supabase)
+#     - SUPABASE_DB_PASSWORD
+# ============================================================================
+
+name: Supabase Database Backup
+
+on:
+  schedule:
+    # Setiap Senin jam 02:00 UTC (09:00 WIB)
+    - cron: '0 2 * * 1'
+  # Manual trigger via GitHub UI
+  workflow_dispatch:
+
+jobs:
+  backup:
+    name: Backup Database
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Create backup directory
+        run: mkdir -p backups
+
+      - name: Dump database from Supabase
+        run: |
+          TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+          BACKUP_FILE="backups/supabase_backup_${TIMESTAMP}.sql"
+
+          pg_dump \
+            "${{ secrets.SUPABASE_DB_URL }}" \
+            --format=plain \
+            --no-owner \
+            --no-acl \
+            > "$BACKUP_FILE"
+
+          echo "Backup created: $BACKUP_FILE"
+          echo "BACKUP_FILE=$BACKUP_FILE" >> $GITHUB_ENV
+
+      - name: Compress backup
+        run: gzip "${{ env.BACKUP_FILE }}"
+
+      - name: Upload backup as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup-${{ github.run_id }}
+          path: backups/*.sql.gz
+          retention-days: 90
+
+      - name: Cleanup old backups (keep last 7)
+        uses: actions/delete-artifact@v4
+        with:
+          name: supabase-backup
+          failOnError: false
+
+      - name: Notify on failure
+        if: failure()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": "❌ Supabase backup FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

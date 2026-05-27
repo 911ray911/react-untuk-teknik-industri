@@ -1,0 +1,57 @@
+.tabel-wrapper {
+  overflow-x: auto;
+}
+
+.tabel-defect {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabel-defect th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: #f9fafb;
+  color: #374151;
+  font-weight: 600;
+  border-bottom: 2px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.tabel-defect td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  color: #4b5563;
+}
+
+.tabel-defect tbody tr:hover {
+  background: #f9fafb;
+}
+
+.col-no {
+  width: 40px;
+  color: #9ca3af;
+}
+
+.col-mesin {
+  font-weight: 600;
+}
+
+.col-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.defect-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.chart-empty {
+  text-align: center;
+  padding: 2rem;
+  color: #9ca3af;
+  font-style: italic;
+}

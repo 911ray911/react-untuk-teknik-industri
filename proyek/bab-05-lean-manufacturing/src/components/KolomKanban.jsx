@@ -1,0 +1,3 @@
+import { useDroppable } from '@dnd-kit/core';
+import KartuKanban from './KartuKanban';
+export default function KolomKanban({kolom}){const{setNodeRef,isOver}=useDroppable({id:kolom.id});return(<div ref={setNodeRef} className={`kolom ${isOver?'kolom-over':''}`}><div className="kolom-header"><h3>{kolom.judul}</h3><span>{kolom.kartu.length}</span></div><div className="kolom-body">{kolom.kartu.map(k=><KartuKanban key={k.id} kartu={k}/>)}</div></div>);}

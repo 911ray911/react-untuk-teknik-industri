@@ -1,0 +1,31 @@
+{
+  "ringkasan": {
+    "oee": 78.4,
+    "throughput": 112,
+    "defectRate": 3.8
+  },
+  "trendOEE": [
+    { "tanggal": "Sen", "oee": 75 },
+    { "tanggal": "Sel", "oee": 80 },
+    { "tanggal": "Rab", "oee": 77 },
+    { "tanggal": "Kam", "oee": 82 },
+    { "tanggal": "Jum", "oee": 85 },
+    { "tanggal": "Sab", "oee": 79 },
+    { "tanggal": "Min", "oee": 71 }
+  ],
+  "throughputMesin": [
+    { "mesin": "CNC-01", "throughput": 135 },
+    { "mesin": "CNC-02", "throughput": 118 },
+    { "mesin": "Injection-03", "throughput": 95 },
+    { "mesin": "Injection-04", "throughput": 142 },
+    { "mesin": "Press-01", "throughput": 78 },
+    { "mesin": "Press-02", "throughput": 105 }
+  ],
+  "defectLog": [
+    { "id": 1, "mesin": "Injection-03", "jenisDefect": "Short Shot", "jumlah": 12, "defectRate": 2.1 },
+    { "id": 2, "mesin": "Press-01", "jenisDefect": "Gores", "jumlah": 8, "defectRate": 4.5 },
+    { "id": 3, "mesin": "CNC-01", "jenisDefect": "Dimensi Tidak Sesuai", "jumlah": 3, "defectRate": 0.8 },
+    { "id": 4, "mesin": "Injection-04", "jenisDefect": "Flash", "jumlah": 15, "defectRate": 6.2 },
+    { "id": 5, "mesin": "Press-02", "jenisDefect": "Retak", "jumlah": 5, "defectRate": 3.1 }
+  ]
+}

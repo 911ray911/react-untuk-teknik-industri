@@ -1,0 +1,74 @@
+# ============================================================================
+# .github/workflows/deploy.yml
+# GitHub Actions — Auto-deploy React app ke Vercel
+# Bab 07: Deployment — React untuk Teknik Industri
+# ============================================================================
+#
+# Trigger: Push ke branch `main` atau `master`
+# Action ini akan:
+#   1. Checkout repository
+#   2. Setup Node.js
+#   3. Install dependencies & build
+#   4. Deploy ke Vercel menggunakan Vercel CLI
+#
+# Setup:
+#   - Tambahkan secret di GitHub repo:
+#     - VERCEL_TOKEN     (dari Vercel dashboard → Settings → Tokens)
+#     - VERCEL_ORG_ID    (dari Vercel dashboard → Settings → General)
+#     - VERCEL_PROJECT_ID (dari Vercel project → Settings → General)
+# ============================================================================
+
+name: Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  # Manual trigger via GitHub UI
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@latest
+
+      - name: Deploy to Vercel
+        run: |
+          vercel deploy \
+            --prod \
+            --token ${{ secrets.VERCEL_TOKEN }} \
+            --yes \
+            --confirm
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      # Alternative: Deploy to GitHub Pages
+      # - name: Deploy to GitHub Pages
+      #   uses: peaceiris/actions-gh-pages@v3
+      #   with:
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     publish_dir: ./dist

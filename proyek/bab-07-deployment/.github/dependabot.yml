@@ -1,0 +1,69 @@
+# ============================================================================
+# .github/dependabot.yml
+# Dependabot — Auto-update dependencies
+# Bab 07: Deployment — React untuk Teknik Industri
+# ============================================================================
+#
+# Dependabot akan otomatis membuat Pull Request untuk update:
+#   - npm packages (mingguan)
+#   - GitHub Actions (mingguan)
+#   - Docker images (mingguan)
+#
+# Setup: File ini otomatis dibaca GitHub, tidak perlu konfigurasi tambahan.
+# ============================================================================
+
+version: 2
+updates:
+
+  # NPM dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Jakarta"
+    # Batasi maksimal 5 PR terbuka sekaligus
+    open-pull-requests-limit: 5
+    # Label untuk PR dependabot
+    labels:
+      - "dependencies"
+      - "automerge"
+    # Group patch & minor updates ke 1 PR
+    groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+      vite:
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+    # Abaikan major updates (review manual)
+    versioning-strategy: increase
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Jakarta"
+    labels:
+      - "ci/cd"
+      - "dependencies"
+
+  # Docker (jika menggunakan Dockerfile)
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Jakarta"
+    labels:
+      - "docker"
+      - "dependencies"
